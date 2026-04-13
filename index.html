@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cool Clicker Game</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root { --gold: #ffd700; --purple: #a855f7; --bg: #0a0a0c; --gold-light: #fff9c4; }
+        body { background: var(--bg); color: white; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 15px; display: flex; flex-direction: column; align-items: center; user-select: none; }
+        
+        /* Статистика */
+        .stats { width: 100%; background: #1a1a1c; border-radius: 20px; padding: 15px; text-align: center; border: 1px solid #333; margin-bottom: 15px; }
+        #balance { font-size: 36px; color: var(--gold); font-weight: bold; margin: 5px 0; }
+        .lvl-bar { width: 100%; height: 8px; background: #333; border-radius: 4px; overflow: hidden; margin-top: 10px; }
+        #lvl-fill { width: 0%; height: 100%; background: var(--purple); transition: 0.4s; }
+
+        /* Кликер — анимация */
+        #main-tap { width: 180px; filter: drop-shadow(0 0 15px rgba(168, 85, 247, 0.4)); cursor: pointer; transition: 0.1s; margin: 20px 0; border-radius: 50%; position: relative; }
+        #main-tap:active { transform: scale(0.9); }
+        #main-tap::after { content: ''; position: absolute; top: 50%; left: 50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,215,0,0.6) 0%, transparent 70%); transform: translate(-50%, -50%) scale(0); transition: transform 0.2s ease-out; }
+        #main-tap:active::after { transform: translate(-50%, -50%) scale(1); }
+
+        /* Вкладки */
+        .tabs { display: flex; width: 100%; gap: 5px; margin-bottom: 15px; }
